@@ -74,7 +74,15 @@ const frontendSkills = [
   'Ant Design',
 ];
 
-const cloudSkills = ['Azure', 'Sentry', 'Datadog'];
+const infrastructureSkills = ['Azure', 'Docker', 'Dokploy'];
+
+const monitoringSkills = ['Sentry', 'Datadog', 'Graylog'];
+
+const analyticsSkills = [
+  'Google Analytics 4',
+  'Meta Pixel',
+  'Microsoft Clarity',
+];
 
 const en: Resume = {
   headline: `${profile.jobTitle} · ${stack}`,
@@ -166,10 +174,12 @@ const en: Resume = {
   ],
   skills: [
     { title: 'Frontend', items: frontendSkills },
-    { title: 'Cloud & Monitoring', items: cloudSkills },
+    { title: 'Infrastructure & DevOps', items: infrastructureSkills },
+    { title: 'Monitoring & Logging', items: monitoringSkills },
+    { title: 'Analytics & Tracking', items: analyticsSkills },
     {
       title: 'Backend & Integration',
-      items: ['.NET Core', 'REST API integrations'],
+      items: ['.NET Core', 'Redis', 'RabbitMQ', 'REST API integrations'],
     },
     {
       title: 'Ways of Working',
@@ -284,10 +294,12 @@ const tr: Resume = {
   ],
   skills: [
     { title: 'Frontend', items: frontendSkills },
-    { title: 'Bulut & İzleme', items: cloudSkills },
+    { title: 'Altyapı & DevOps', items: infrastructureSkills },
+    { title: 'İzleme & Loglama', items: monitoringSkills },
+    { title: 'Analitik & Takip', items: analyticsSkills },
     {
       title: 'Backend & Entegrasyon',
-      items: ['.NET Core', 'REST API entegrasyonları'],
+      items: ['.NET Core', 'Redis', 'RabbitMQ', 'REST API entegrasyonları'],
     },
     {
       title: 'Çalışma Biçimi',
