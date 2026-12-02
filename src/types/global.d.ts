@@ -1,4 +1,9 @@
-/* eslint-disable @typescript-eslint/consistent-type-imports */
-// Use type safe message keys with `next-intl`
-type Messages = typeof import('../locales/en.json');
-declare interface IntlMessages extends Messages {}
+import type { routing } from '@/i18n/routing';
+import type messages from '@/locales/en.json';
+
+declare module 'next-intl' {
+  interface AppConfig {
+    Locale: (typeof routing.locales)[number];
+    Messages: typeof messages;
+  }
+}
