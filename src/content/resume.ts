@@ -66,21 +66,41 @@ const stack = 'React, Next.js, TypeScript';
 const frontendSkills = [
   'React',
   'Next.js',
-  'JavaScript',
+  'React Native',
   'TypeScript',
-  'Redux Toolkit',
-  'React Query',
-  'Storybook',
-  'Ant Design',
+  'JavaScript',
+  'Lit',
 ];
 
-const cloudSkills = ['Azure', 'Sentry', 'Datadog'];
+const librarySkills = [
+  'Redux Toolkit',
+  'TanStack Query',
+  'TanStack Table',
+  'Storybook',
+  'Ant Design',
+  'Vite',
+  'i18n (next-intl, i18next)',
+];
+
+const testingSkills = ['Jest', 'Playwright', 'Cypress'];
+
+const infrastructureSkills = ['Azure', 'Docker', 'Dokploy', 'MinIO'];
+
+const backendSkills = ['.NET Core', 'Supabase', 'Redis', 'RabbitMQ'];
+
+const monitoringSkills = ['Sentry', 'Datadog', 'Graylog'];
+
+const analyticsSkills = [
+  'Google Analytics 4',
+  'Meta Pixel',
+  'Microsoft Clarity',
+];
 
 const en: Resume = {
   headline: `${profile.jobTitle} · ${stack}`,
   location: 'Kayseri, Türkiye',
   summary:
-    'Senior Frontend Developer with more than 10 years in software development. I build user-friendly, performance-focused web applications with React and Next.js, with hands-on domain experience in travel, e-commerce and automotive products.',
+    'Senior Frontend Developer with more than 10 years in software development. I build user-friendly, performance-focused web and mobile applications with React, Next.js and React Native, with hands-on domain experience in travel, e-commerce and automotive products.',
   domains: [
     {
       kind: 'travel',
@@ -166,11 +186,15 @@ const en: Resume = {
   ],
   skills: [
     { title: 'Frontend', items: frontendSkills },
-    { title: 'Cloud & Monitoring', items: cloudSkills },
+    { title: 'Libraries & Tooling', items: librarySkills },
+    { title: 'Testing', items: testingSkills },
     {
       title: 'Backend & Integration',
-      items: ['.NET Core', 'REST API integrations'],
+      items: [...backendSkills, 'REST API integrations'],
     },
+    { title: 'Infrastructure & DevOps', items: infrastructureSkills },
+    { title: 'Monitoring & Logging', items: monitoringSkills },
+    { title: 'Analytics & Tracking', items: analyticsSkills },
     {
       title: 'Ways of Working',
       items: ['Scrum', 'Agile project management', 'Team leadership'],
@@ -198,7 +222,7 @@ const tr: Resume = {
   headline: `${profile.jobTitle} · ${stack}`,
   location: 'Kayseri, Türkiye',
   summary:
-    "Yazılım geliştirmede 10 yılı aşkın deneyime sahip bir Senior Frontend Developer'ım. React ve Next.js ile kullanıcı dostu, performans odaklı web uygulamaları geliştiriyorum; seyahat, e-ticaret ve otomotiv ürünlerinde sahada edinilmiş alan deneyimim var.",
+    "Yazılım geliştirmede 10 yılı aşkın deneyime sahip bir Senior Frontend Developer'ım. React, Next.js ve React Native ile kullanıcı dostu, performans odaklı web ve mobil uygulamalar geliştiriyorum; seyahat, e-ticaret ve otomotiv ürünlerinde sahada edinilmiş alan deneyimim var.",
   domains: [
     {
       kind: 'travel',
@@ -284,11 +308,15 @@ const tr: Resume = {
   ],
   skills: [
     { title: 'Frontend', items: frontendSkills },
-    { title: 'Bulut & İzleme', items: cloudSkills },
+    { title: 'Kütüphaneler & Araçlar', items: librarySkills },
+    { title: 'Test', items: testingSkills },
     {
       title: 'Backend & Entegrasyon',
-      items: ['.NET Core', 'REST API entegrasyonları'],
+      items: [...backendSkills, 'REST API entegrasyonları'],
     },
+    { title: 'Altyapı & DevOps', items: infrastructureSkills },
+    { title: 'İzleme & Loglama', items: monitoringSkills },
+    { title: 'Analitik & Takip', items: analyticsSkills },
     {
       title: 'Çalışma Biçimi',
       items: ['Scrum', 'Agile proje yönetimi', 'Ekip liderliği'],
