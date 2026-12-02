@@ -1,1 +1,2 @@
+pnpm typegen > /dev/null
 pnpm exec lint-staged

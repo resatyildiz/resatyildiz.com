@@ -22,6 +22,7 @@ The site runs at [http://localhost:3000](http://localhost:3000).
 | `pnpm dev`         | Start the development server                |
 | `pnpm build`       | Create a production build                   |
 | `pnpm start`       | Serve the production build                  |
+| `pnpm typegen`     | Generate route and root param types         |
 | `pnpm lint`        | Lint with ESLint                            |
 | `pnpm format`      | Format with Prettier                        |
 | `pnpm check-types` | Generate route types and run the type check |

@@ -7,9 +7,10 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint .",
+    "typegen": "next typegen",
+    "lint": "pnpm typegen && eslint .",
     "format": "prettier --write .",
-    "check-types": "next typegen && tsc --noEmit",
+    "check-types": "pnpm typegen && tsc --noEmit",
     "test": "vitest run",
     "test:e2e": "playwright test",
     "prepare": "husky"
