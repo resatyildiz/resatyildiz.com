@@ -26,6 +26,26 @@ test.describe('Home page', () => {
     await expect(page.locator('html')).toHaveAttribute('lang', 'en');
   });
 
+  test('loads without runtime errors', async ({ page }) => {
+    const errors: string[] = [];
+    page.on('pageerror', (error) => errors.push(error.message));
+    page.on('console', (message) => {
+      if (message.type() === 'error') errors.push(message.text());
+    });
+
+    await page.goto('/');
+    await page.waitForFunction(
+      () =>
+        new Promise((resolve) => {
+          requestIdleCallback(() => {
+            resolve(true);
+          });
+        }),
+    );
+
+    expect(errors).toEqual([]);
+  });
+
   test('does not overflow horizontally', async ({ page }) => {
     await page.goto('/');
 
@@ -43,5 +63,32 @@ test.describe('Home page', () => {
     await expect(
       page.getByRole('heading', { name: 'Sayfa bulunamadı' }),
     ).toBeVisible();
+  });
+});
+
+test.describe('Theme', () => {
+  test.describe('with a dark system preference', () => {
+    test.use({ colorScheme: 'dark' });
+
+    test('starts in dark mode', async ({ page }) => {
+      await page.goto('/');
+
+      await expect(page.locator('html')).toHaveClass(/dark/);
+    });
+  });
+
+  test.describe('with a light system preference', () => {
+    test.use({ colorScheme: 'light' });
+
+    test('persists the selected theme across visits', async ({ page }) => {
+      await page.goto('/');
+      await expect(page.locator('html')).not.toHaveClass(/dark/);
+
+      await page.getByRole('button', { name: 'Toggle dark mode' }).click();
+      await expect(page.locator('html')).toHaveClass(/dark/);
+
+      await page.reload();
+      await expect(page.locator('html')).toHaveClass(/dark/);
+    });
   });
 });

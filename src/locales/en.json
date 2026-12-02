@@ -6,7 +6,8 @@
   "Header": {
     "skipToContent": "Skip to content",
     "primaryNav": "Sections",
-    "language": "Language"
+    "language": "Language",
+    "toggleTheme": "Toggle dark mode"
   },
   "Nav": {
     "domains": "Focus",

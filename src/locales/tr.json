@@ -6,7 +6,8 @@
   "Header": {
     "skipToContent": "İçeriğe geç",
     "primaryNav": "Bölümler",
-    "language": "Dil"
+    "language": "Dil",
+    "toggleTheme": "Karanlık modu aç/kapat"
   },
   "Nav": {
     "domains": "Alanlar",

@@ -5,6 +5,7 @@ import { Link } from '@/i18n/navigation';
 
 import { LocaleSwitcher } from './LocaleSwitcher';
 import { SectionNav } from './SectionNav';
+import { ThemeToggle } from './ThemeToggle';
 
 export const sectionIds = [
   'domains',
@@ -27,12 +28,13 @@ export function SiteHeader() {
         >
           {profile.name}
         </Link>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1 sm:gap-2">
           <SectionNav
             label={t('primaryNav')}
             items={sectionIds.map((id) => ({ id, label: nav(id) }))}
           />
           <LocaleSwitcher label={t('language')} />
+          <ThemeToggle label={t('toggleTheme')} />
         </div>
       </div>
     </header>
