@@ -28,6 +28,7 @@ export function LocaleSwitcher({ label }: { label: string }) {
             <Link
               href={pathname}
               locale={item}
+              prefetch={false}
               hrefLang={item}
               lang={item}
               aria-current={isCurrent ? 'true' : undefined}
