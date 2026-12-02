@@ -1,19 +1,16 @@
 import '@/styles/global.css';
 
 import type { Metadata } from 'next';
-import { Inter as FontSans } from 'next/font/google';
+import { Inter } from 'next/font/google';
 import { notFound } from 'next/navigation';
-import { NextIntlClientProvider, useMessages } from 'next-intl';
+import { hasLocale, NextIntlClientProvider } from 'next-intl';
 
+import { routing } from '@/i18n/routing';
 import { cn } from '@/lib/utils';
-import { AppConfig } from '@/utils/AppConfig';
 
 export const metadata: Metadata = {
   icons: [
-    {
-      rel: 'apple-touch-icon',
-      url: '/apple-touch-icon.png',
-    },
+    { rel: 'apple-touch-icon', url: '/apple-touch-icon.png' },
     {
       rel: 'icon',
       type: 'image/png',
@@ -26,45 +23,36 @@ export const metadata: Metadata = {
       sizes: '16x16',
       url: '/favicon-16x16.png',
     },
-    {
-      rel: 'icon',
-      url: '/favicon.ico',
-    },
+    { rel: 'icon', url: '/favicon.ico' },
   ],
 };
 
-const fontSans = FontSans({
-  subsets: ['latin'],
+const fontSans = Inter({
+  subsets: ['latin', 'latin-ext'],
   variable: '--font-sans',
 });
 
-export default function RootLayout(props: {
-  children: React.ReactNode;
-  params: { locale: string };
-}) {
-  // Validate that the incoming `locale` parameter is valid
-  if (!AppConfig.locales.includes(props.params.locale)) notFound();
+export function generateStaticParams() {
+  return routing.locales.map((locale) => ({ locale }));
+}
 
-  // Using internationalization in Client Components
-  const messages = useMessages();
+export default async function RootLayout({
+  children,
+  params,
+}: LayoutProps<'/[locale]'>) {
+  const { locale } = await params;
+
+  if (!hasLocale(routing.locales, locale)) {
+    notFound();
+  }
 
   return (
-    <html lang={props.params.locale}>
+    <html lang={locale}>
       <body
-        className={cn(' min-h-screen font-sans antialiased', fontSans.variable)}
+        className={cn('min-h-screen font-sans antialiased', fontSans.variable)}
       >
-        <NextIntlClientProvider
-          locale={props.params.locale}
-          messages={messages}
-        >
-          {props.children}
-        </NextIntlClientProvider>
+        <NextIntlClientProvider>{children}</NextIntlClientProvider>
       </body>
     </html>
   );
 }
-
-// Enable edge runtime but you are required to disable the `migrate` function in `src/libs/DB.ts`
-// Unfortunately, this also means it will also disable the automatic migration of the database
-// And, you will have to manually migrate it with `drizzle-kit push`
-// export const runtime = 'edge';

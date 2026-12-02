@@ -1,5 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import { NextIntlClientProvider } from 'next-intl';
+import { describe, expect, it } from 'vitest';
 
 import messages from '@/locales/en.json';
 

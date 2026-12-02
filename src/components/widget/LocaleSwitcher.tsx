@@ -2,8 +2,8 @@
 
 import { useLocale } from 'next-intl';
 
-import { usePathname, useRouter } from '@/libs/i18nNavigation';
-import { AppConfig } from '@/utils/AppConfig';
+import { usePathname, useRouter } from '@/i18n/navigation';
+import { routing } from '@/i18n/routing';
 
 import {
   DropdownMenu,
@@ -17,21 +17,19 @@ export default function LocaleSwitcher() {
   const pathname = usePathname();
   const locale = useLocale();
 
-  const handleClick = (val: string | number) => {
-    router.push(pathname, { locale: val as string });
-    router.refresh();
-  };
-
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger>
-        <div className="rounded-lg border border-gray-100 px-4 py-1 text-sm transition-all hover:border-gray-200">
-          {locale.toUpperCase()}
-        </div>
+      <DropdownMenuTrigger className="rounded-lg border border-gray-100 px-4 py-1 text-sm transition-all hover:border-gray-200">
+        {locale.toUpperCase()}
       </DropdownMenuTrigger>
       <DropdownMenuContent>
-        {AppConfig.locales.map((item) => (
-          <DropdownMenuItem key={item} onClick={() => handleClick(item)}>
+        {routing.locales.map((item) => (
+          <DropdownMenuItem
+            key={item}
+            onClick={() => {
+              router.replace(pathname, { locale: item });
+            }}
+          >
             {item.toUpperCase()}
           </DropdownMenuItem>
         ))}

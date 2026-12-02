@@ -1,20 +1,18 @@
-import Link from 'next/link';
 import { useTranslations } from 'next-intl';
+import type { ReactNode } from 'react';
 
 import LocaleSwitcher from '@/components/widget/LocaleSwitcher';
+import { Link } from '@/i18n/navigation';
 import { BaseTemplate } from '@/templates/BaseTemplate';
 
-export default function Layout(props: { children: React.ReactNode }) {
+export default function Layout({ children }: { children: ReactNode }) {
   const t = useTranslations('RootLayout');
 
   return (
     <BaseTemplate
       leftNav={
         <li>
-          <Link
-            href="/"
-            className="border-none text-gray-700 hover:text-gray-900"
-          >
+          <Link href="/" className="text-gray-700 hover:text-gray-900">
             {t('home_link')}
           </Link>
         </li>
@@ -25,7 +23,7 @@ export default function Layout(props: { children: React.ReactNode }) {
         </li>
       }
     >
-      <div className="py-5 text-xl [&_p]:my-6">{props.children}</div>
+      <div className="py-5 text-xl [&_p]:my-6">{children}</div>
     </BaseTemplate>
   );
 }

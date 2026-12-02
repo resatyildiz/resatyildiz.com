@@ -28,7 +28,6 @@ const LinkBox = ({
   return cloneElement(
     Container,
     {
-      // eslint-disable-next-line tailwindcss/no-custom-classname
       className: cn(
         'group block rounded-lg border border-gray-200 p-4 transition-all',
         className,

@@ -1,14 +1,10 @@
 {
   "recommendations": [
     "dbaeumer.vscode-eslint",
-    "mikestead.dotenv",
-    "csstools.postcss",
+    "esbenp.prettier-vscode",
     "bradlc.vscode-tailwindcss",
-    "Orta.vscode-jest",
-    "humao.rest-client",
-    "yoavbls.pretty-ts-errors",
+    "vitest.explorer",
     "ms-playwright.playwright",
-    "github.vscode-github-actions",
     "lokalise.i18n-ally"
   ]
 }

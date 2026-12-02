@@ -1,12 +1,21 @@
-import { Github, Linkedin, SunMedium, Twitter } from 'lucide-react';
-import { useTranslations } from 'next-intl';
+import type { Metadata } from 'next';
+import { type Locale, useTranslations } from 'next-intl';
 import { getTranslations } from 'next-intl/server';
 
+import {
+  GitHubIcon,
+  LinkedInIcon,
+  MediumIcon,
+  XIcon,
+} from '@/components/icons/BrandIcons';
 import LinkBox from '@/components/ui/LinkBox';
 
-export async function generateMetadata(props: { params: { locale: string } }) {
+export async function generateMetadata({
+  params,
+}: PageProps<'/[locale]'>): Promise<Metadata> {
+  const { locale } = await params;
   const t = await getTranslations({
-    locale: props.params.locale,
+    locale: locale as Locale,
     namespace: 'Index',
   });
 
@@ -22,41 +31,39 @@ export default function Page() {
 
   return (
     <>
-      <h3 className="mt-5 text-2xl font-bold">{t('meta_title')}</h3>-
+      <h3 className="mt-5 text-2xl font-bold">{t('meta_title')}</h3>
       <p className="text-base">{t('about_paragraph')}</p>
       <hr className="my-5" />
       <h5 className="mb-4 text-sm font-semibold">{rootT('some_links')}</h5>
-      <div>
-        <div className="grid grid-cols-12 gap-4">
-          <LinkBox
-            title="Github"
-            href="https://github.com/resatyildiz"
-            icon={<Github />}
-            className="col-span-8"
-          />
-          <LinkBox className="col-span-4" bgImage />
-          <LinkBox className="col-span-5" bgImage />
-          <LinkBox
-            title="LinkedIn"
-            href="https://www.linkedin.com/in/resatyildiz/"
-            icon={<Linkedin />}
-            className="col-span-7"
-          />
-          <LinkBox
-            title="Medium"
-            href="https://medium.com/@resatyildiz"
-            icon={<SunMedium />}
-            className="col-span-6"
-          />
-          <LinkBox className="col-span-6" bgImage />
-          <LinkBox className="col-span-3" bgImage />
-          <LinkBox
-            title="Twitter"
-            href="https://twitter.com/resat_dev"
-            icon={<Twitter />}
-            className="col-span-9"
-          />
-        </div>
+      <div className="grid grid-cols-12 gap-4">
+        <LinkBox
+          title="Github"
+          href="https://github.com/resatyildiz"
+          icon={<GitHubIcon />}
+          className="col-span-8"
+        />
+        <LinkBox className="col-span-4" bgImage />
+        <LinkBox className="col-span-5" bgImage />
+        <LinkBox
+          title="LinkedIn"
+          href="https://www.linkedin.com/in/resatyildiz/"
+          icon={<LinkedInIcon />}
+          className="col-span-7"
+        />
+        <LinkBox
+          title="Medium"
+          href="https://medium.com/@resatyildiz"
+          icon={<MediumIcon />}
+          className="col-span-6"
+        />
+        <LinkBox className="col-span-6" bgImage />
+        <LinkBox className="col-span-3" bgImage />
+        <LinkBox
+          title="X"
+          href="https://x.com/resat_dev"
+          icon={<XIcon />}
+          className="col-span-9"
+        />
       </div>
     </>
   );
