@@ -1,15 +1,25 @@
 import type { MetadataRoute } from 'next';
 
-import { getBaseUrl } from '@/utils/Helpers';
+import { homeAlternates } from '@/lib/seo';
+import { absoluteUrl } from '@/lib/site';
 
 export default function sitemap(): MetadataRoute.Sitemap {
+  const { 'x-default': defaultPath, ...languages } = homeAlternates();
+
   return [
     {
-      url: `${getBaseUrl()}/`,
+      url: absoluteUrl(defaultPath),
       lastModified: new Date(),
-      changeFrequency: 'daily',
-      priority: 0.7,
+      changeFrequency: 'monthly',
+      priority: 1,
+      alternates: {
+        languages: Object.fromEntries(
+          Object.entries(languages).map(([locale, path]) => [
+            locale,
+            absoluteUrl(path),
+          ]),
+        ),
+      },
     },
-    // Add more URLs here
   ];
 }

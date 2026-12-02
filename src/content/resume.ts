@@ -52,7 +52,7 @@ export const profile = {
   jobTitle: 'Senior Frontend Developer',
   email: 'resat328@gmail.com',
   url: 'https://resatyildiz.com',
-  photo: '/images/resat-yildiz.webp',
+  photo: '/images/resat-yildiz.jpg',
   cv: '/resat-yildiz-cv.pdf',
   socials: {
     github: 'https://github.com/resatyildiz',

@@ -9,27 +9,33 @@ import { Experience } from '@/components/sections/Experience';
 import { Hero } from '@/components/sections/Hero';
 import { Skills } from '@/components/sections/Skills';
 import { getResume } from '@/content/resume';
+import { homeAlternates, localizedHome, personJsonLd } from '@/lib/seo';
 
 export async function generateMetadata({
   params,
 }: PageProps<'/[locale]'>): Promise<Metadata> {
-  const { locale } = await params;
-  const t = await getTranslations({
-    locale: locale as Locale,
-    namespace: 'Metadata',
-  });
+  const locale = (await params).locale as Locale;
+  const t = await getTranslations({ locale, namespace: 'Metadata' });
+  const url = localizedHome(locale);
 
   return {
-    title: t('title'),
-    description: t('description'),
+    alternates: { canonical: url, languages: homeAlternates() },
+    openGraph: { url, title: t('title'), description: t('description') },
   };
 }
 
 export default function HomePage() {
-  const resume = getResume(useLocale());
+  const locale = useLocale();
+  const resume = getResume(locale);
 
   return (
     <div className="mx-auto max-w-3xl px-5 sm:px-6">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(personJsonLd(locale)).replace(/</g, '\\u003c'),
+        }}
+      />
       <Hero
         headline={resume.headline}
         location={resume.location}

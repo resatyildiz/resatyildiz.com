@@ -3,29 +3,49 @@ import '@/styles/global.css';
 import type { Metadata, Viewport } from 'next';
 import { Inter } from 'next/font/google';
 import { notFound } from 'next/navigation';
-import { hasLocale, NextIntlClientProvider } from 'next-intl';
+import { hasLocale, type Locale, NextIntlClientProvider } from 'next-intl';
 import { getTranslations } from 'next-intl/server';
 
 import { SiteFooter } from '@/components/site/SiteFooter';
 import { SiteHeader } from '@/components/site/SiteHeader';
 import { themeScript } from '@/components/site/ThemeToggle';
+import { profile } from '@/content/resume';
 import { routing } from '@/i18n/routing';
+import { openGraphLocale } from '@/lib/seo';
+import { siteUrl } from '@/lib/site';
 
 const inter = Inter({
   subsets: ['latin', 'latin-ext'],
   variable: '--font-inter',
 });
 
-export const metadata: Metadata = {
-  icons: {
-    icon: [
-      { url: '/favicon.ico', sizes: 'any' },
-      { url: '/favicon-32x32.png', type: 'image/png', sizes: '32x32' },
-      { url: '/favicon-16x16.png', type: 'image/png', sizes: '16x16' },
-    ],
-    apple: '/apple-touch-icon.png',
-  },
-};
+export async function generateMetadata({
+  params,
+}: LayoutProps<'/[locale]'>): Promise<Metadata> {
+  const locale = (await params).locale as Locale;
+  const t = await getTranslations({ locale, namespace: 'Metadata' });
+
+  return {
+    metadataBase: new URL(siteUrl),
+    title: { default: t('title'), template: `%s · ${profile.name}` },
+    description: t('description'),
+    applicationName: profile.name,
+    authors: [{ name: profile.name, url: profile.url }],
+    creator: profile.name,
+    formatDetection: { email: false, telephone: false, address: false },
+    openGraph: {
+      type: 'profile',
+      siteName: profile.name,
+      firstName: 'Reşat',
+      lastName: 'Yıldız',
+      locale: openGraphLocale[locale],
+      alternateLocale: routing.locales
+        .filter((item) => item !== locale)
+        .map((item) => openGraphLocale[item]),
+    },
+    twitter: { card: 'summary_large_image' },
+  };
+}
 
 export const viewport: Viewport = {
   themeColor: [
