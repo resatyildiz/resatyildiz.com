@@ -1,15 +1,43 @@
 {
-  "RootLayout": {
-    "home_link": "Home",
-    "some_links": "Some useful links"
+  "Metadata": {
+    "title": "Reşat Yıldız · Senior Frontend Developer",
+    "description": "Senior Frontend Developer with 10+ years of experience building fast, user-friendly web applications with React, Next.js and TypeScript."
   },
-  "Index": {
-    "meta_title": "Reşat YILDIZ | Senior Frontend Developer @ Gordion",
-    "meta_description": "Reşat YILDIZ, work as a Senior Frontend Developer at Gordion Technology. He has knowledge about Javascript, ReactJS, NextJS and other software technologies."
+  "Header": {
+    "skipToContent": "Skip to content",
+    "primaryNav": "Sections",
+    "language": "Language"
   },
-  "About": {
-    "meta_title": "Who am I?",
-    "meta_description": "About page description",
-    "about_paragraph": "As a Senior Frontend Developer at Gordion, I create and support user-friendly and performance-focused web applications using ReactJS, NextJS, Storybook, and other modern technologies. I have more than 5 years of experience in frontend development, working on various sectoral and corporate projects I enjoy learning new JS frameworks and architectural approaches, and I always strive to deliver high-quality code and user experiences. I have a bachelor's degree in Labor Economy and Industrial Relations from Cumhuriyet University, where I also studied Computer Programming. I am proficient in Azure, Scrum, Agile Project Management, and Turkish and English languages."
+  "Nav": {
+    "domains": "Focus",
+    "experience": "Experience",
+    "skills": "Skills",
+    "education": "Education",
+    "contact": "Contact"
+  },
+  "Hero": {
+    "contact": "Get in touch",
+    "downloadCv": "Download CV",
+    "socials": "Profiles"
+  },
+  "Sections": {
+    "domains": "Domain experience",
+    "experience": "Experience",
+    "skills": "Skills",
+    "education": "Education",
+    "languages": "Languages",
+    "contact": "Contact"
+  },
+  "Experience": {
+    "present": "Present"
+  },
+  "Contact": {
+    "title": "Let’s build something great together.",
+    "description": "Have a role, a product or a frontend challenge in mind? Email is the fastest way to reach me."
+  },
+  "NotFound": {
+    "title": "Page not found",
+    "description": "The page you are looking for doesn’t exist or has been moved.",
+    "backHome": "Back to home"
   }
 }

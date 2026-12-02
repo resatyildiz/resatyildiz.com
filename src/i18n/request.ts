@@ -16,5 +16,5 @@ export default getRequestConfig(async () => {
     }
   ).default;
 
-  return { locale, messages };
+  return { locale, messages, timeZone: 'Europe/Istanbul' };
 });

@@ -1,15 +1,43 @@
 {
-  "RootLayout": {
-    "home_link": "Giriş",
-    "some_links": "Bazı Linkler"
+  "Metadata": {
+    "title": "Reşat Yıldız · Senior Frontend Developer",
+    "description": "React, Next.js ve TypeScript ile hızlı ve kullanıcı dostu web uygulamaları geliştiren, 10 yılı aşkın deneyime sahip Senior Frontend Developer."
   },
-  "Index": {
-    "meta_title": "Reşat YILDIZ | Senior Frontend Developer @ Gordion",
-    "meta_description": "Reşat YILDIZ, Senior Frontend Developer olarak Gordion Teknoloji firmasında çalışmaktadır. Javascript, ReactJS, NextJS ve diğer yazılım teknolojileri hakkında bilgi sahibidir."
+  "Header": {
+    "skipToContent": "İçeriğe geç",
+    "primaryNav": "Bölümler",
+    "language": "Dil"
   },
-  "About": {
-    "meta_title": "Ben Kimim?",
-    "meta_description": "Hakkında sayfası açıklaması",
-    "about_paragraph": "Gordion'da Kıdemli Ön Uç Geliştiricisi olarak, JavaScript, ReactJS, NextJS, Storybook ve diğer modern ön uç ve arka uç teknolojilerini kullanarak kullanıcı dostu ve performans odaklı web uygulamaları oluşturuyor ve katkıda bulunuyorum. Web geliştirmede 2010 yılından günümüze deneyim sahibiyim, çeşitli sektörlerde projeler geliştirdim ve hala inovatif yaklaşım ve çözüm önerilerim ile yeni projelerde sorumluluk üstleniyorum. Yeni JavaScript çerçeveleri ve mimari yaklaşımları öğrenmekten keyif alıyorum ve her zaman yüksek kaliteli kod ve kullanıcı deneyimleri sunmaya çalışıyorum. Azure, Plesk, Vercel, Github ortamlarında CI/CD süreçlerinde çalışıyor; Scrum, Agile Proje Yönetimi ile iş geliştirme süreçlerinde ekip iletişimi sağlayabiliyorum. Türkçe ve İngilizce dillerine hakimim."
+  "Nav": {
+    "domains": "Alanlar",
+    "experience": "Deneyim",
+    "skills": "Yetkinlikler",
+    "education": "Eğitim",
+    "contact": "İletişim"
+  },
+  "Hero": {
+    "contact": "İletişime geç",
+    "downloadCv": "CV'yi indir",
+    "socials": "Profiller"
+  },
+  "Sections": {
+    "domains": "Alan deneyimi",
+    "experience": "Deneyim",
+    "skills": "Yetkinlikler",
+    "education": "Eğitim",
+    "languages": "Diller",
+    "contact": "İletişim"
+  },
+  "Experience": {
+    "present": "Günümüz"
+  },
+  "Contact": {
+    "title": "Birlikte harika işler çıkaralım.",
+    "description": "Aklınızda bir pozisyon, ürün ya da frontend problemi mi var? Bana en hızlı e-posta ile ulaşabilirsiniz."
+  },
+  "NotFound": {
+    "title": "Sayfa bulunamadı",
+    "description": "Aradığınız sayfa mevcut değil ya da taşınmış olabilir.",
+    "backHome": "Ana sayfaya dön"
   }
 }
