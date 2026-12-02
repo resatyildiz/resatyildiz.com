@@ -32,7 +32,7 @@ const LinkBox = ({
         'group block rounded-lg border border-gray-200 p-4 transition-all',
         className,
         bgImage ? `bg-title bg-cover` : 'bg-gray-50',
-        href && 'hover:cursor-pointer hover:shadow',
+        href && 'hover:cursor-pointer hover:shadow-sm',
       ),
     },
 
