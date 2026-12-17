@@ -13,11 +13,23 @@ const securityHeaders = [
   },
 ];
 
+const canonicalHost = 'resatyildiz.com';
+
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   reactStrictMode: true,
   images: {
     formats: ['image/avif', 'image/webp'],
+  },
+  redirects() {
+    return Promise.resolve([
+      {
+        source: '/:path*',
+        has: [{ type: 'host', value: `www.${canonicalHost}` }],
+        destination: `https://${canonicalHost}/:path*`,
+        permanent: true,
+      },
+    ]);
   },
   headers() {
     return Promise.resolve([{ source: '/:path*', headers: securityHeaders }]);

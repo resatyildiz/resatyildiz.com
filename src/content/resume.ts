@@ -49,6 +49,9 @@ export type Resume = {
 
 export const profile = {
   name: 'Reşat Yıldız',
+  givenName: 'Reşat',
+  familyName: 'Yıldız',
+  alternateNames: ['Resat Yildiz', 'Reşat YILDIZ'],
   jobTitle: 'Senior Frontend Developer',
   email: 'iletisim@resatyildiz.com',
   url: 'https://resatyildiz.com',

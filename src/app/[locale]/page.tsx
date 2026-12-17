@@ -9,7 +9,7 @@ import { Experience } from '@/components/sections/Experience';
 import { Hero } from '@/components/sections/Hero';
 import { Skills } from '@/components/sections/Skills';
 import { getResume } from '@/content/resume';
-import { homeAlternates, localizedHome, personJsonLd } from '@/lib/seo';
+import { homeAlternates, localizedHome, profilePageJsonLd } from '@/lib/seo';
 
 export async function generateMetadata({
   params,
@@ -33,7 +33,10 @@ export default function HomePage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(personJsonLd(locale)).replace(/</g, '\\u003c'),
+          __html: JSON.stringify(profilePageJsonLd(locale)).replace(
+            /</g,
+            '\\u003c',
+          ),
         }}
       />
       <Hero
