@@ -36,8 +36,8 @@ export async function generateMetadata({
     openGraph: {
       type: 'profile',
       siteName: profile.name,
-      firstName: 'Reşat',
-      lastName: 'Yıldız',
+      firstName: profile.givenName,
+      lastName: profile.familyName,
       locale: openGraphLocale[locale],
       alternateLocale: routing.locales
         .filter((item) => item !== locale)

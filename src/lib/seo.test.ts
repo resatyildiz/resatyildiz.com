@@ -1,8 +1,9 @@
 import { describe, expect, it } from 'vitest';
 
 import { profile } from '@/content/resume';
+import { routing } from '@/i18n/routing';
 
-import { homeAlternates, personJsonLd } from './seo';
+import { homeAlternates, profilePageJsonLd } from './seo';
 
 describe('homeAlternates', () => {
   it('serves the default locale without a prefix', () => {
@@ -14,17 +15,32 @@ describe('homeAlternates', () => {
   });
 });
 
-describe('personJsonLd', () => {
-  it('describes the profile with localized content', () => {
-    const person = personJsonLd('tr');
+describe('profilePageJsonLd', () => {
+  const graph = profilePageJsonLd('tr')['@graph'];
+  const byType = (type: string) => graph.find((node) => node['@type'] === type);
+
+  it('links the localized profile page to a single person entity', () => {
+    const person = byType('Person');
+    const page = byType('ProfilePage');
 
     expect(person).toMatchObject({
-      '@type': 'Person',
       name: profile.name,
+      alternateName: profile.alternateNames,
       sameAs: Object.values(profile.socials),
       worksFor: { name: 'Gordion' },
     });
-    expect(person.url).toMatch(/\/tr$/);
-    expect(person.description).toContain('Senior Frontend Developer');
+    expect(page).toMatchObject({ mainEntity: { '@id': person?.['@id'] } });
+    expect(page?.url).toMatch(/\/tr$/);
+  });
+
+  it('keeps the person id stable across locales', () => {
+    const ids = routing.locales.map(
+      (locale) =>
+        profilePageJsonLd(locale)['@graph'].find(
+          (node) => node['@type'] === 'Person',
+        )?.['@id'],
+    );
+
+    expect(new Set(ids).size).toBe(1);
   });
 });
