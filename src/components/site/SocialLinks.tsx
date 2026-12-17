@@ -30,7 +30,12 @@ export function SocialLinks({ label, withEmail, className }: SocialLinksProps) {
     <ul aria-label={label} className={cn('-ml-3 flex items-center', className)}>
       {links.map(({ label: name, href, Icon }) => (
         <li key={name}>
-          <ExternalLink href={href} aria-label={name} className={itemClassName}>
+          <ExternalLink
+            href={href}
+            rel="me noopener noreferrer"
+            aria-label={name}
+            className={itemClassName}
+          >
             <Icon className="size-5" />
           </ExternalLink>
         </li>
